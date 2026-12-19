@@ -788,7 +788,7 @@ const App = () => {
       centered
       width={280}
     >
-      <div style={{ display: "flex", justifyContent: "center", gap: "16px", padding: "16px 0" }}>
+      <div className="fgap-row" style={{ display: "flex", justifyContent: "center", gap: "16px", "--fgap": "16px", padding: "16px 0" }}>
         <Button
           size="large"
           onClick={() => {
@@ -822,7 +822,7 @@ const App = () => {
         open={hamburgerMenuOpen}
         width={280}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+        <div className="fgap-col" style={{ display: "flex", flexDirection: "column", gap: "24px", "--fgap": "24px" }}>
           {/* Info */}
           <div
             style={{ display: "flex", alignItems: "center", cursor: "pointer", color: "#f0d722" }}
@@ -996,7 +996,7 @@ const App = () => {
     // Mobile: Only Donation + Settings
     if (isMobile) {
       return (
-        <div style={{ display: "flex", alignItems: "center", gap: "16px", flex: "0 0 auto" }}>
+        <div className="fgap-row" style={{ display: "flex", alignItems: "center", gap: "16px", "--fgap": "16px", flex: "0 0 auto" }}>
           <EuroOutlined
             onClick={() => setDonationModalVisible(true)}
             style={{ fontSize: "28px", color: "#f0d722", cursor: "pointer" }}

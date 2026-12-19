@@ -1,3 +1,39 @@
+# weilSieDichLieben – iPad (iPadOS 12) fork
+
+This fork of [NikBLN/weilSieDichLieben](https://github.com/NikBLN/weilSieDichLieben)
+runs on old iPads such as the **iPad Air (1st gen) on iPadOS 12**, and gets its
+data from the public [transport.rest](https://v6.bvg.transport.rest) API
+instead of the private weilsiedichlieben.de API.
+
+**What changed**
+- Data: `src/api/transportRest.js` talks to `v6.bvg.transport.rest`
+  (see [`docs/transport-rest.md`](./docs/transport-rest.md)). `VITE_API_KIND`
+  in `.env.production` selects it; the mock API still works in development.
+- Build: compiled down to Safari 12 with polyfills (`@vitejs/plugin-legacy`
+  in `vite.config.mjs`). `npm run build && npm run check:legacy` checks that
+  the bundle contains no syntax newer than ES2019.
+- antd writes CSS without `:where()` and logical properties (`StyleProvider`
+  in `src/index.jsx`).
+- Fallbacks for what Safari 12 lacks: `ResizeObserver` (`src/polyfills.js`,
+  needed by the scrolling remarks), flex `gap` (`no-flex-gap` classes in
+  `src/index.css`), `inset` and unprefixed `position: sticky`.
+- The upstream FTP deploy only runs when started by hand.
+
+**Put it on the iPad**
+1. `npm ci && npm run build`, then upload the `build/` folder to any static
+   host that serves it at the root of a domain (Netlify, Cloudflare Pages,
+   your own server). The app loads `/notice.json` and `/donations.json` from
+   the root, so a sub-path such as `user.github.io/repo/` needs extra changes.
+2. On the iPad, open it in Safari, set up your stations, then Share → Add to
+   Home Screen and start it from that icon.
+3. Settings → Display & Brightness → Auto-Lock → Never; optionally Guided
+   Access (Settings → Accessibility).
+
+transport.rest is run by volunteers; the board fetches every 120 seconds, keep
+it that way.
+
+---
+
 ![weilSieDichLieben Banner](./src/images/BVG.png)
 
 # weilSieDichLieben

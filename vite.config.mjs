@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import legacy from "@vitejs/plugin-legacy";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
@@ -31,15 +32,26 @@ const devNotice = () => ({
 });
 
 export default defineConfig({
-  plugins: [react(), devNotice()],
+  plugins: [
+    react(),
+    devNotice(),
+    // iPadOS 12 (Safari 12) passes Vite's "modern browser" check, so the one
+    // modern bundle is compiled down to Safari 12 and gets the polyfills it
+    // needs. No separate legacy bundle: every target supports ES modules.
+    legacy({
+      modernTargets: ["safari >= 12", "ios_saf >= 12", "chrome >= 87", "edge >= 88", "firefox >= 78"],
+      modernPolyfills: true,
+      renderLegacyChunks: false,
+    }),
+  ],
   server: {
     port: 3000,
   },
   build: {
     // The deploy workflows upload ./build/.
     outDir: "build",
-    // Older than Vite's default, so boards on older tablets keep working.
-    target: ["es2020", "chrome87", "edge88", "firefox78", "safari14"],
+    // The browser targets (down to Safari 12, for old iPads on iPadOS 12)
+    // are set in `modernTargets` of the legacy plugin above.
     // antd makes the single bundle larger than Vite's warning limit.
     chunkSizeWarningLimit: 1000,
   },

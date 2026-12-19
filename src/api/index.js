@@ -1,4 +1,6 @@
 import { apiGet } from "./client";
+import { API_KIND } from "./config";
+import * as transportRest from "./transportRest";
 
 export { ApiError, isAbortError, isUnavailableError } from "./client";
 
@@ -20,6 +22,9 @@ const clampInt = (value, min, max, fallback) => {
 };
 
 export async function searchStations(query, { language, signal } = {}) {
+  if (API_KIND === "transportrest") {
+    return transportRest.searchStations(query, { language, signal });
+  }
   const data = await apiGet(
     "/stations",
     [
@@ -36,6 +41,9 @@ export async function getDepartures(
   station,
   { language, standardRemarks, signal } = {},
 ) {
+  if (API_KIND === "transportrest") {
+    return transportRest.getDepartures(station, { language, standardRemarks, signal });
+  }
   const enabled = PRODUCTS.filter((name) => station[name] !== false);
   if (enabled.length === 0) return [];
 
@@ -56,6 +64,7 @@ export async function getDepartures(
 }
 
 export async function isAlive({ signal } = {}) {
+  if (API_KIND === "transportrest") return transportRest.isAlive({ signal });
   try {
     const data = await apiGet("/health", [], { signal });
     return data?.ok === true;

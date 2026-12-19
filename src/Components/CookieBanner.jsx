@@ -10,6 +10,7 @@ const CookieBanner = ({ visible, onAccept, onDecline, language }) => {
 
   return (
     <div
+      className={isMobile ? "fgap-col" : undefined}
       style={{
         position: "fixed",
         bottom: 0,
@@ -24,13 +25,14 @@ const CookieBanner = ({ visible, onAccept, onDecline, language }) => {
         justifyContent: "space-between",
         alignItems: isMobile ? "stretch" : "center",
         gap: "12px",
+        "--fgap": "12px",
         zIndex: 1000,
       }}
     >
       <div style={{ marginRight: isMobile ? 0 : "16px", flex: 1, fontSize: isMobile ? "14px" : "16px" }}>
         {getTranslation(language, "cookieBannerText")}
       </div>
-      <div style={{ display: "flex", gap: "8px", flexDirection: isMobile ? "column" : "row" }}>
+      <div className={isMobile ? "fgap-col" : "fgap-row"} style={{ display: "flex", gap: "8px", "--fgap": "8px", flexDirection: isMobile ? "column" : "row" }}>
         <Button
           onClick={onAccept}
           style={{

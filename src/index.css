@@ -118,7 +118,10 @@ antd-custom-cell {
    z-index -1 keeps it above the header background but behind icons and logo. */
 .christmas-train-track {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   overflow: hidden;
   pointer-events: none;
   z-index: -1;
@@ -283,4 +286,34 @@ antd-custom-cell {
   .ant-drawer-body {
     background-color: #1a1a1a !important;
   }
+}
+
+/* ---- Old Safari (iPadOS 12) ----
+   Safari before 14.1 ignores `gap` in flex layouts. index.jsx adds
+   `no-flex-gap` to <html> there; elements that use flex gap also get one of
+   the classes below and set the same value in --fgap. */
+.no-flex-gap .fgap-row > * + * {
+  margin-left: var(--fgap);
+}
+.no-flex-gap .fgap-col > * + * {
+  margin-top: var(--fgap);
+}
+.no-flex-gap .fgap-wrap > * {
+  margin: 0 var(--fgap) var(--fgap) 0;
+}
+.no-flex-gap .ant-space-vertical > .ant-space-item + .ant-space-item {
+  margin-top: 8px;
+}
+.no-flex-gap .ant-space-horizontal > .ant-space-item + .ant-space-item {
+  margin-left: 8px;
+}
+
+/* Safari 12 only knows the prefixed sticky. */
+.sticky-header {
+  position: -webkit-sticky;
+  position: sticky;
+}
+.no-flex-gap .ant-btn > .anticon + span,
+.no-flex-gap .ant-btn > span + .anticon {
+  margin-left: 8px;
 }

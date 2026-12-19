@@ -1,9 +1,9 @@
 name: Deploy to Hetzner FTP on master push
 
+# Upstream deploy to the original author's server. In this fork it only
+# runs when started by hand (it needs FTP secrets this fork doesn't have).
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:

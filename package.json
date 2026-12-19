@@ -3,22 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@ant-design/cssinjs": "^1.24.0",
     "animate.css": "^4.1.1",
     "antd": "^5.2.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-fast-marquee": "^1.6.0",
+    "resize-observer-polyfill": "^1.5.1",
     "web-vitals": "^2.1.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-legacy": "^8.2.5",
     "@vitejs/plugin-react": "^6.3.1",
+    "es-check": "^8.0.2",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
+    "terser": "^5.51.4",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
@@ -29,6 +34,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "mock-api": "node scripts/mock-api.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:legacy": "es-check es2019 'build/assets/*.js' --module"
   }
 }

@@ -68,10 +68,12 @@ const Notice = ({ notice, hideAt, language, onClose, isMobile }) => {
   return (
     <div
       data-testid="notice"
+      className="fgap-row"
       style={{
         display: "flex",
         alignItems: "center",
         gap: isMobile ? "8px" : "16px",
+        "--fgap": isMobile ? "8px" : "16px",
         minWidth: 0,
         fontFamily: "DotMatrix",
         color: YELLOW,
@@ -88,11 +90,13 @@ const Notice = ({ notice, hideAt, language, onClose, isMobile }) => {
         }}
       >
         <div
+          className="fgap-wrap"
           style={{
             display: "flex",
             alignItems: "center",
             flexWrap: "wrap",
             gap: "8px",
+            "--fgap": "8px",
             fontSize: isMobile ? "14px" : "18px",
           }}
         >

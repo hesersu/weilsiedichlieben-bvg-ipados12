@@ -213,7 +213,7 @@ const DepartureTable = (props) => {
 
       {/* Desktop Header */}
       {!isMobile && (
-        <Row style={styles.headerRow}>
+        <Row className="sticky-header" style={styles.headerRow}>
           {christmas && <SnowCap visible={props.uiVisible !== false} />}
           <Col style={styles.columnName} span={4}>
             {getTranslation(props.language, "line")}
@@ -253,7 +253,7 @@ const DepartureTable = (props) => {
 
       {/* Mobile Header - without "Abfahrt von" */}
       {isMobile && (
-        <Row style={styles.headerRow}>
+        <Row className="sticky-header" style={styles.headerRow}>
           {christmas && <SnowCap compact visible={props.uiVisible !== false} />}
           <Col style={styles.columnName} span={4}>
             {getTranslation(props.language, "line")}

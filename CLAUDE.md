@@ -2,6 +2,18 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Fork: iPadOS 12 support
+
+This fork must keep running on Safari 12 (iPad Air 1st gen, iPadOS 12.5) and
+uses transport.rest (`src/api/transportRest.js`). Before adding code or CSS:
+- No browser API newer than Safari 12.1 without a polyfill in `src/polyfills.js`
+  or a `typeof` check (ResizeObserver is polyfilled).
+- Flex `gap` needs a fallback: add `fgap-row`/`fgap-col`/`fgap-wrap` and the
+  same value in `--fgap` (see `src/index.css`). No `inset`, use top/right/bottom/left.
+  `position: sticky` needs the `sticky-header` class (prefixed for Safari 12).
+- No regex lookbehind in literals (a parse error kills the whole bundle).
+- After `npm run build`, run `npm run check:legacy`.
+
 ## Development Commands
 
 **Start development server:**
