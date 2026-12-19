@@ -20,7 +20,9 @@ instead of the private weilsiedichlieben.de API.
 - The upstream FTP deploy only runs when started by hand.
 
 **Put it on the iPad**
-1. `npm ci && npm run build`, then upload the `build/` folder to any static
+1. **Vercel:** import this repo at vercel.com/new; `vercel.json` sets the
+   build, nothing to change. Every push to `main` redeploys.
+   Or: `npm ci && npm run build`, then upload the `build/` folder to any static
    host that serves it at the root of a domain (Netlify, Cloudflare Pages,
    your own server). The app loads `/notice.json` and `/donations.json` from
    the root, so a sub-path such as `user.github.io/repo/` needs extra changes.
